@@ -4,6 +4,8 @@ This is the repository-level entrypoint for assistants and coding agents that re
 
 ## Before taking action
 
+- **`.boot`** means retrieve [00-00 MASTER BOOT PROTOCOL](00-00-PROMPT-master-boot-protocol.html), read the relevant canonical procedure, and resume and verify the unfinished task. Consult the master protocol whenever an established command is unclear or fails.
+
 - For any image, meme, thumbnail, GIF, or video publication request, **read `IMAGE-PUBLISHING.md` first**, and follow the existing Google Drive public staging → GitHub Actions pipeline. Also consult `00-16-PROMPT-image-publishing.html` if needed.
 - Treat Greg's short command **`g`** as authorization to carry out the previously specified action in context; do not treat it as a request for explanation.
 - For the Puzzle Pieces Gallery, update `01-puzzle-pieces-gallery.html` with a real compressed image and verify the published binary, GitHub Actions, and live site.
