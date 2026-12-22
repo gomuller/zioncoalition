@@ -12,6 +12,8 @@ This is the repository-level entrypoint for assistants and coding agents that re
 - For Facebook posting, FIRST fetch the canonical private runbook `gomuller/jesus-greg-mission-control/facebook-publishing/RUNBOOK.md`, then inspect the actual connected queue/automation. Verify the GitHub image URL exists BEFORE queueing Facebook; never claim posting succeeded unless independently verified. GitHub publication should proceed even if Facebook is unavailable.
 - Do not claim completion before checking outcomes. Do not ask for manual image uploads before consulting the established procedure.
 
+- For packaging opera insights, approved pictures, instructions, and transcripts into a lyric or other scene cue, read [00-19 — Opera Lyric Memory Homes](00-19-PROMPT-opera-lyric-memory-homes.html). Keep the lyrics in their own home and add links beneath the cues in the scene’s unpacking page.
+
 ## Prevent repeated amnesia
 
 When a workflow succeeds or fails, document the exact operational correction in its canonical runbook. A future assistant must retrieve the runbook; a memory summary alone is not sufficient. This file helps repository-aware agents find the runbook but does **not** control the ChatGPT system's cross-chat retrieval behavior.
