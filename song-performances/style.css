@@ -1,0 +1,7 @@
+.score-intro{font-style:italic;color:#5b4033}
+.score-panel,.score-cue{border:1px solid #dacbbb;background:#fffaf1;border-left:5px solid #92203d;padding:1.1rem 1.3rem;margin:1.25rem 0;border-radius:.35rem}
+.score-panel h2,.score-cue h2{margin:0 0 .7rem}
+.score-panel p,.score-cue p{margin:.65rem 0}
+.score-panel a,.score-cue a{display:inline;padding:0;border:none;text-decoration:underline}
+[id]{scroll-margin-top:1rem}
+.score-index a{grid-template-columns:minmax(3.5rem,auto) 1fr;gap:.5rem}

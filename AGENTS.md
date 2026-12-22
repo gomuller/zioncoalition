@@ -12,7 +12,7 @@ This is the repository-level entrypoint for assistants and coding agents that re
 - For Facebook posting, FIRST fetch the canonical private runbook `gomuller/jesus-greg-mission-control/facebook-publishing/RUNBOOK.md`, then inspect the actual connected queue/automation. Verify the GitHub image URL exists BEFORE queueing Facebook; never claim posting succeeded unless independently verified. GitHub publication should proceed even if Facebook is unavailable.
 - Do not claim completion before checking outcomes. Do not ask for manual image uploads before consulting the established procedure.
 
-- For packaging opera insights, approved pictures, instructions, and transcripts into a lyric or other scene cue, read [00-19 — Opera Lyric Memory Homes](00-19-PROMPT-opera-lyric-memory-homes.html). Keep the lyrics in their own home and add links beneath the cues in the scene’s unpacking page.
+- For packaging opera insights, approved pictures, instructions, and transcripts into a lyric or other scene cue, read [00-19 — Opera Lyric Memory Homes](00-19-PROMPT-opera-lyric-memory-homes.html). Maintain three linked song homes (lyrics, build, and performance score); preserve lyrics and add approved mind/body directions and memory-home links beneath cues in the performance score or the established scene unpacking page.
 
 ## Prevent repeated amnesia
 
