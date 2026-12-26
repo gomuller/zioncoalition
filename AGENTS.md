@@ -14,6 +14,8 @@ This is the repository-level entrypoint for assistants and coding agents that re
 
 - For packaging opera insights, approved pictures, instructions, and transcripts into a lyric or other scene cue, read [00-19 — Opera Lyric Memory Homes](00-19-PROMPT-opera-lyric-memory-homes.html). Maintain three linked song homes (lyrics, build, and performance score); preserve lyrics and add approved mind/body directions and memory-home links beneath cues in the performance score or the established scene unpacking page.
 
+- For alternate lyrics and seasonal song tags, follow [Song variations in 00-19](00-19-PROMPT-opera-lyric-memory-homes.html#song-variations). Preserve the song number and existing lyrics, link variants through the shared Build and Performance Score, and maintain the thematic index.
+
 ## Prevent repeated amnesia
 
 When a workflow succeeds or fails, document the exact operational correction in its canonical runbook. A future assistant must retrieve the runbook; a memory summary alone is not sufficient. This file helps repository-aware agents find the runbook but does **not** control the ChatGPT system's cross-chat retrieval behavior.
