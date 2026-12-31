@@ -180,3 +180,8 @@ Use the [private Facebook runbook](https://github.com/gomuller/jesus-greg-missio
 ## Verified full-page Facebook composer support — November 20, 2026
 
 The Good Shepherd diagnostic screenshot showed Facebook's full-page **Create post** composer with **Add photos or videos**. The old bridge waited for a named modal and timed out before attaching the image. The updated `facebook-bridge.js` supports both the modal and full-page composer and saves `facebook-error-<request-id>.png` locally on failure when the browser page is available. Greg installed and restarted it on Windows and confirmed that request `good-shepherd-20261120-composer` appeared on his timeline. The worker reported `submitted-unverified` with `submitted-composer-closed`; Greg's timeline check confirmed publication. Preserve this confirmed outcome and avoid duplicating the post.
+
+
+## Connector update — 2026-12-30
+
+The current Google Drive connector can upload a local file directly; the older Files Library upload operation is no longer required when the following tool is available. Use `google_drive_upload_file` with `file_uri` set to the exact absolute local thumbnail path, `file_name`, `mime_type`, and `parent_folder_id: "1-xgO3kkjuDJhe97WbCfZRzeHK2C5dM6G"`. Verify the exact returned file ID, its parent and `anyone/reader` permission before committing the publishing request. This route successfully published `jesus-healed-me-20261230-thumb.webp` (900 × 900, 181,580 bytes, Git blob `dba749448c3ee8a2a0cff292d8caa51f1975a457`) in [publisher run 52887733868](https://github.com/gomuller/zioncoalition/actions/runs/52887733868). The original remains outside GitHub; use the same established Drive → Actions pipeline and verify Pages and the live gallery separately.
