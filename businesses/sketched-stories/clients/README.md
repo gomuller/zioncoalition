@@ -2,6 +2,7 @@
 
 Public business: /businesses/sketched-stories/
 Public progress page: /businesses/sketched-stories/clients/
+Production training workflow and reusable AI prompt: /businesses/sketched-stories/clients/workflow/
 Greg's personal memories: /01-500-favorite-times-on-earth.html.
 
 Count each client once, regardless of the number of completed scenes. Public progress may show aggregate counts only. Client names, stories, contact details, project pages and videos are private by default. Publish a sample or client-identifying material only with explicit client permission.

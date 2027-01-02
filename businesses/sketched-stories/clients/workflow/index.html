@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Workflow | Sketched Stories</title>
+<meta name="description" content="A start-to-finish training and production workflow for Sketched Stories: interviewing, scripting, client review, animation, narration, editing, private delivery, and revision.">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f5f0;--card:#fffcf7;--ink:#2f2d2a;--muted:#685f53;--line:#ded5c6;--accent:#624830;--soft:#eee8dc}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Georgia,serif}
+main{max-width:940px;margin:auto;padding:26px 18px 56px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:24px;font-size:.95rem}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3,h4{font-weight:normal;line-height:1.2}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 14px}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 15px}
+h3{font-size:1.3rem;margin:26px 0 10px}
+h4{font-size:1.1rem;margin:22px 0 8px}
+p{margin:0 0 15px}
+ul,ol{margin:0 0 15px;padding-left:1.4rem}
+li{margin:0 0 8px}
+section,.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin:22px 0;overflow-wrap:anywhere}
+header{margin-bottom:24px}
+.muted{color:var(--muted);font-size:.96rem}
+.eyebrow{font:600 .81rem/1.5 system-ui,sans-serif;letter-spacing:.055em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 26px;margin:0;padding-left:1.25rem}
+strong{font-weight:700}
+.callout{background:var(--soft);border-left:4px solid #947755;padding:13px 15px;margin:15px 0}
+blockquote{margin:14px 0;padding:6px 14px;border-left:3px solid #947755;color:#4a3c2f;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);vertical-align:top;text-align:left;padding:11px 9px}
+th{background:var(--soft)}
+.table-scroll{overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#efe9df;border:1px solid var(--line);padding:16px;border-radius:6px;font:14px/1.65 ui-monospace,Consolas,monospace;margin:10px 0}
+button{font:600 15px/1.3 system-ui,sans-serif;border-radius:6px;border:1px solid #504333;background:#352e27;color:#fff;padding:11px 16px;cursor:pointer}
+button:hover{background:#584635}
+button:focus-visible,a:focus-visible{outline:3px solid #956c47;outline-offset:4px}
+.status{display:inline-block;margin-left:10px;color:var(--muted);font:14px system-ui,sans-serif}
+footer{margin:30px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+section[id]{scroll-margin-top:20px}
+@media(max-width:600px){main{padding:20px 14px 36px}section,.card{padding:16px}.toc{grid-template-columns:1fr}th,td{padding:8px 7px}table{min-width:560px}}
+@media print{body{background:#fff;font:12pt/1.45 Georgia,serif}main{max-width:none;padding:0}section{border:0;padding:8px 0;margin:12px 0}a{color:#111}button,.status{display:none}h2,h3{break-after:avoid}pre,blockquote{break-inside:avoid}.toc{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Navigation"><a href="/businesses/sketched-stories/">Sketched Stories</a><a href="/businesses/sketched-stories/clients/">500 Client Movies</a></nav>
+<header>
+<p class="eyebrow">Team training &amp; reusable production prompt</p>
+<h1>From a phone call to a finished movie</h1>
+<p>How Sketched Stories turns a client's real memories into one-minute animated films. This document records the first pilot (December 31, 2026–January 1, 2027), what we learned, and a repeatable operating procedure for Greg, collaborators, future staff, and AI assistants.</p>
+<div class="callout"><strong>Privacy by default.</strong> This is the public training version. It deliberately describes the first client as Client 001 and omits names, personal recordings, source photos, private viewing links, email addresses, voice-clone identifiers, and the complete personal script. Keep those in the authorized client project. Client-approved public examples are an exception, not the default.</div>
+</header>
+<section aria-labelledby="contents">
+<h2 id="contents">Workflow at a glance</h2>
+<ol class="toc">
+<li><a href="#intake">Interview and consent</a></li>
+<li><a href="#transcription">Upload and transcribe</a></li>
+<li><a href="#scripts">Draft and approve the script</a></li>
+<li><a href="#references">Photographs and visual direction</a></li>
+<li><a href="#flow">Generate video clips</a></li>
+<li><a href="#narration">Create the narration</a></li>
+<li><a href="#edit">Edit and check the finished movie</a></li>
+<li><a href="#delivery">Private delivery and revisions</a></li>
+<li><a href="#feedback">Client feedback log</a></li>
+<li><a href="#tools">Tools and saved deliverables</a></li>
+<li><a href="#improvements">What to improve</a></li>
+<li><a href="#prompt">Copyable workflow prompt</a></li>
+</ol>
+<p class="muted">Start with intake and approvals. Use the reusable prompt for a new production; use this record when troubleshooting an existing project.</p>
+</section>
+<section id="intake">
+<h2>1. Interview and consent</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>Greg contacted the first client, who agreed to take part in a mock client engagement that we treated as a real paid-client workflow. Greg interviewed him by phone using Android, inviting him to tell the story in his own words. Greg recorded the conversation on the phone and saved a roughly 51½-minute audio recording. The uploaded source was an <code>.m4a</code> file (although it was described conversationally as an MP3). The exact Android recording app was not documented; do not assume a particular app.</p>
+<p>The client told several memories in one conversation. Greg's instruction was to have ChatGPT turn the conversation into scripts for short sketch movies, not to simply publish the full interview.</p>
+<h3>Standard procedure for the next client</h3>
+<ul>
+<li>Assign a unique client/project number, one number per client no matter how many scenes are produced. Confirm the intended audience, project scope, quote, and any requested deadline before giving promises. This pilot was rehearsal for the paid service; no actual payment is recorded here.</li>
+<li>Ask for permission to record the conversation, use their story and supplied photos, and process them with the agreed production tools. Obtain separate explicit permission before creating a reusable AI voice model or public promotional sample.</li>
+<li>Record in a quiet setting. Ask open questions: what happened, who was there, when and where, what did they see, what changed, what detail do they most want preserved? Capture pronunciations, uncertainty and family sensitivities.</li>
+<li>Save original audio unchanged and note recording date, file type, client number, and any limits on sharing. Keep the file private. Verify it plays and that both voices can be understood.</li>
+</ul>
+<p><strong>Deliverable:</strong> original interview recording, consent notes, initial scope and client project number.</p>
+</section>
+<section id="transcription">
+<h2>2. Upload to ChatGPT and transcribe</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<ol>
+<li>Greg uploaded the long audio file to ChatGPT and asked it to listen, identify what he and the client were doing in the role-play, and script the stories.</li>
+<li>Accurate Scribe was discussed as a transcription option. Greg reported taking steps to make it ready, but we did not verify a usable transcript from it. Do not record it as the tool that actually transcribed this interview.</li>
+<li>ChatGPT used the connected <strong>Runway</strong> transcription capability with two-speaker identification. The estimated charge was about 310 credits from the then-available Runway balance; Greg explicitly approved the cost. Treat that as a pilot-specific estimate, not a price promise for future clients. The roughly 51-minute call was transcribed successfully.</li>
+<li>ChatGPT identified narrative segments and separated actual recollections from the interviewer's questions and unrelated conversation. In the review scripts it noted the original conversation's approximate time ranges for the stories.</li>
+</ol>
+<p><strong>Important:</strong> a transcript is a source, not a screenplay. Transcription may mishear names, places or dates. Validate these with the client.</p>
+<h3>Standard procedure</h3>
+<p>Use an available transcription method that handles the file length, helps separate speakers, and returns timestamps when possible. Check privacy, price and limits before processing. Compare meaningful passages with the recording; save the full private transcript, source timestamps, tool name, and actual cost when available. If a tool is only proposed or partially configured, do not claim it completed the transcription.</p>
+<p><strong>Deliverable:</strong> private transcript and a story inventory, with source ranges and unresolved facts.</p>
+</section>
+<section id="scripts">
+<h2>3. Turn the conversation into a client-approved script</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>ChatGPT wrote four distinct one-minute movie drafts from the interview. The private review document was a Word file containing scene-by-scene suggested timings, first-person narration, visual directions, closing lines, and details for the client to confirm. One draft covered the beginning of a relationship on a trip; three covered later events. They were not all produced at once.</p>
+<p>Greg sent the draft to the client for review before making the first movie. The client said, “I think it works. That's basically how I tell it,” and corrected the spelling of a name. The other three films remained drafts. Greg explicitly told ChatGPT not to revise the approved spoken script to insert later vehicle details and other newly supplied historical facts; those could guide the visuals instead.</p>
+<p>Later, while generating shots, Greg noticed the next proposed scene had started a new episode. He stopped the workflow and narrowed the first movie to the trip alone. The school episode and other stories were parked. The final approved narration was the original passage through the return journey, not a newly rewritten story. That editorial decision superseded the original longer plan.</p>
+<h3>The script review gate</h3>
+<ul>
+<li>Write the exact spoken narration separately from visual directions. Use first person when authorized and appropriate; do not invent personal recollections or dialogue.</li>
+<li>One one-minute scene should have a beginning, change and ending. Break a long life story into independent episodes rather than forcing everything into one minute.</li>
+<li>Mark proposed wording, approximate dates, spellings, ages, and unfamiliar facts explicitly. Ask for approval; save both the original draft and the latest approved text privately.</li>
+<li>After approval, any narrative change needs the client's agreement. Greg can approve production choices or narrow scope, but distinguish his feedback from the client's.</li>
+</ul>
+<p><strong>Deliverable:</strong> approved narration and scene treatment; separate list of future scenes and parked stories.</p>
+</section>
+<section id="references">
+<h2>4. Gather photos and approve a consistent visual direction</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>The client sent period photos, a family photograph, a reference photo of the vehicle, and a montage connected to a different memory. The client clarified approximate year, period, ages, the vehicle model and color, and the speed-limit context. Greg identified the specific people in the photographs. The montage from a snowy adventure was set aside as a possible separate film.</p>
+<p>ChatGPT used image generation to create a wide, warm pencil-and-watercolor sketch of the two people inside the vehicle. It became the keyframe reference for visual continuity. Greg shared it for client review. The client noted the actual seats would have faced forward rather than the orientation in the sketch, but approved the composition because it showed the people and the vehicle's ambiance better. That was an explicit artistic liberty, not a historical fact.</p>
+<p>Greg kept the approved narration unchanged, allowing the supplied historical details to influence the look only.</p>
+<h3>Standard procedure</h3>
+<ul>
+<li>Ask for original photos or authorized reference material and explicit identification of the subject in group photos. Record the correct time period, appearance, clothing, locations and props. Do not infer identities from faces alone.</li>
+<li>Create and approve a representative keyframe first. Establish a continuity guide: aspect ratio, art style, subject appearance, era, recurring objects, and camera behavior. Mark fictional staging choices and client approval.</li>
+<li>Never upload the raw photos, interview, or other client assets to a public website. Use only authorized production tools and retain originals in the restricted case folder.</li>
+</ul>
+<h3>Reusable visual continuity prompt</h3>
+<pre>Original 2D hand-drawn memory animation, 16:9 landscape.
+Warm paper texture, graphite and ink linework, delicate crosshatching,
+gentle watercolor wash, and natural period-appropriate light.
+Use the client-approved character and object reference sketches.
+Keep faces, ages, clothing, hair, geography, and recurring props
+consistent across scenes. Depict only approved events; do not invent
+dialogue, gestures, relationships, or historical details. No generated
+text, logos, dialogue, or music unless explicitly requested. Camera
+and movement should be subtle, clear, and continuous.
+SHOT: [describe exactly one action and camera angle].
+REFERENCES: [approved keyframe, people, object, source context].</pre>
+<p><strong>Deliverable:</strong> private reference board/keyframe and agreed visual continuity prompt.</p>
+</section>
+<section id="flow">
+<h2>5. Convert the approved script into short video clips</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>Greg chose <strong>Google Flow</strong> for generation. ChatGPT wrote the production-prompt document, with scene numbers, approximate timings, a reusable continuity block, and shot-specific prompts. Originally it proposed eight approximately eight-second clips, but the actual finished movie used six because Greg narrowed the story to the trip itself.</p>
+<p>Greg used Google Flow on his side. ChatGPT supplied prompts one at a time in the conversation, and Greg generated and downloaded each clip. Browser login handoff was not reliable in his ChatGPT app, so he remained the operator in Flow. The six uploaded MP4s were numbered in the actual story order.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Clip</th><th>Actual visual beat</th><th>Source time</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Departure with the group and the vehicle</td><td>8 seconds</td></tr>
+<tr><td>02</td><td>Meeting inside the vehicle</td><td>8 seconds</td></tr>
+<tr><td>03</td><td>Conversation between the two young people</td><td>8 seconds</td></tr>
+<tr><td>04</td><td>The vehicle traveling on the highway</td><td>8 seconds</td></tr>
+<tr><td>05</td><td>Arrival at the destination</td><td>8 seconds</td></tr>
+<tr><td>06</td><td>Return journey together</td><td>8 seconds</td></tr>
+</tbody>
+</table></div>
+<p><strong>Actual footage:</strong> 48 seconds total, six 1280 × 720, 24 fps clips. The proposed school-related clip was not generated or included. No additional story was mixed into this minute.</p>
+<h3>Standard procedure</h3>
+<ol>
+<li>Build a shot list from the approved script, not from unrelated photos or later stories.</li>
+<li>Check the video model's available duration, aspect ratio, credit cost and reference input requirements. Use the same approved visual keyframe and continuity prompt.</li>
+<li>Generate one clip or an approved batch. Inspect every clip for likeness drift, inconsistent objects, invented actions, awkward movement, anachronisms, and unwanted speech or music. Revise a single failing clip rather than regenerating the whole film.</li>
+<li>Download originals immediately and number filenames by story order (for example <code>01-departure.mp4</code>). Keep separate raw and approved selections. Do not continue generating later scenes beyond the agreed scope.</li>
+</ol>
+<p><strong>Deliverable:</strong> approved numbered source clips, prompt log and selection notes.</p>
+</section>
+<section id="narration">
+<h2>6. Record or generate the narration</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>Greg wanted the first-person narration to sound like the real client, not a generic narrator. ChatGPT checked for an available saved voice and found none. The existing Sound narration tools did not offer a way to clone this particular person's voice from the sample. ChatGPT researched a compatible connector and identified <strong>HeyGen Computer</strong>, which supports authorized instant voice cloning and text-to-speech. Greg connected it.</p>
+<ol>
+<li>Greg reported that the client gave permission to proceed. ChatGPT located a likely passage in the original phone call, extracted a 29.5-second mono sample using FFmpeg, and saved it as a WAV. It also made a normalized MP3 listening copy when the standard ChatGPT audio player produced no sound on Greg's device.</li>
+<li>To avoid cloning the wrong person, ChatGPT imported the sample into HeyGen's review/voice-cloning interface. Greg could hear it there and confirmed that the speaking voice was the client. The source sample, not just the full interview, was confirmed before proceeding.</li>
+<li>ChatGPT explained that HeyGen would process the recording into a <strong>reusable</strong> synthetic voice and obtained explicit confirmation authorizing creation and use. The clone was created and verified active in HeyGen. The underlying consent and clone identifier belong only in the private client project.</li>
+<li>ChatGPT generated one continuous reading of the final approved narration with the cloned voice, requested word timings for captions, and downloaded the actual WAV. The native generated reading was about 28.8 seconds. The script was not extended with filler to reach one minute.</li>
+</ol>
+<h3>Standard procedure: choose the voice method first</h3>
+<ul>
+<li><strong>Best simple option:</strong> ask the client to record the approved script themselves, clearly and naturally, and upload it. This avoids cloning, permissions friction and potential voice resemblance issues.</li>
+<li><strong>Authorized AI option:</strong> extract or request a clean one-speaker sample, have the client or authorized reviewer confirm whose voice it is, disclose reusable storage and new synthetic speech, document express authorization, then create/verify the clone. Use the exact approved words only. Do not reuse it for unrelated projects without permission.</li>
+<li>Keep the clean original narration and its timings. Listen for mispronunciation, omissions, an unnatural pace, and resemblance. Obtain client approval of the generated voice and final movie. Do not assert that a model perfectly reproduces someone.</li>
+<li>Never publicly share a voice training sample, access token, private voice model identifier or voice-control account. Follow the provider's consent and plan rules; if a tool fails, report the actual blocker and seek approval before a paid retry.</li>
+</ul>
+<p><strong>Deliverable:</strong> private clean narration, approved text, measured runtime, timing data, and voice permission record.</p>
+</section>
+<section id="edit">
+<h2>7. Assemble the one-minute movie and run quality checks</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>Greg uploaded all six Flow clips back to ChatGPT. ChatGPT used <strong>FFmpeg and FFprobe</strong> in its file workspace to inspect the clips and assemble the visual cut. Each eight-second shot was extended to ten seconds by slowing picture motion slightly, so six clips made a 60-second running time. This was picture retiming, not a rewrite of the client's story.</p>
+<p>The first cut was a silent visual review with temporary on-screen captions. After authorized narration was generated, ChatGPT split its natural recording at sentence pauses and spaced the narration over the six scenes without stretching its pitch or speech speed. Captions were revised from the returned word timings, maintaining the approved words. The opening title and the approved closing line remained. The last two seconds were intentionally silent. Original clip audio was muted so unwanted generated dialogue or music could not compete with the voice.</p>
+<p>The final file was H.264/AAC MP4, 1280 × 720 landscape at 24 fps, exactly 60.0 seconds at the container level, about 26.4 MB. ChatGPT verified source order, sampled frames and captions, measured the decoded audio track and confirmed silence at the end. Greg watched and said he liked it. The client's independent assessment of the final AI voice likeness was still pending at the end of this record; do not label the final movie client-approved merely because the script and keyframe were approved.</p>
+<h3>Editor and reviewer checklist</h3>
+<ul>
+<li>Preserve the approved story boundaries and original narration word-for-word.</li>
+<li>Use one consistent visual style; check opening, every transition, important caption frame, and closing frame.</li>
+<li>Use actual narration timestamps for caption segmentation. Keep captions legible on mobile, avoid faces, and allow adequate reading time. Check exact names and pronunciation.</li>
+<li>Export browser-compatible H.264 video and AAC audio; verify duration, dimensions, complete decoding, audible narration, and any requested silent ending. Keep originals and intermediate edit notes.</li>
+<li>Review the full movie with sound. If the assistant cannot actually listen, it must disclose that limitation and ask a real listener to verify voice likeness and pronunciation. Playback failure in a chat client is not proof that the audio file is silent.</li>
+<li>Send a review version first; replace the scene only after requested changes are approved. Do not overwrite the original interview, narration or original Flow clips.</li>
+</ul>
+<p><strong>Deliverable:</strong> one-minute review MP4, validated timing, captions and revision status.</p>
+</section>
+<section id="delivery">
+<h2>8. Deliver privately, receive edits, and grow the project</h2>
+<p class="eyebrow">What happened in the pilot</p>
+<p>At first Greg asked to publish the first completed clip on the existing Sketched Stories business page, as the first of a public goal of 500 client projects. ChatGPT created a separate public 500 Client Movies directory and a client-specific page. It linked that directory and Greg's separate 500 personal memories project from the business website. It published the video using the existing Google Drive public staging → GitHub Actions → GitHub Pages process, confirmed the exact binary checksum, and checked live playback in the browser.</p>
+<p>Greg then reconsidered the model and decided client privacy should become the default. He wanted a private site for each paying client, with email-based selective access. ChatGPT updated the public site to show aggregate progress without a client name or movie link, removed the public MP4 from the current GitHub tree, replaced the old client page with a private-project notice, and verified a successful site deployment. The original film remained safely saved.</p>
+<p>Because Cloudflare dashboard sign-in could not be completed in the chat browser, ChatGPT made a <strong>restricted interim Google Drive review copy</strong> in a private client folder, granted read-only access only to the specific client email Greg authorized, and verified the exact permissions and file checksum. The public staging copy from the earlier publication was trashed. The restricted review file was not published or linked from the public site. No automatic sharing notification was sent; Greg could send the private link himself.</p>
+<div class="callout"><strong>Permanent portal — planned, not yet complete.</strong> The intended architecture is a dedicated Cloudflare client portal, email-based Access sign-in, per-client authorization, and private R2 film storage. The separate personal Mission Control website must not be exposed to clients. The permanent Cloudflare client portal was not deployed because the account required sign-in; the restricted Drive file is the current review mechanism. Never claim that a portal or private video URL is live until it has been verified.</div>
+<h3>Default delivery and revision workflow</h3>
+<ol>
+<li>Make a restricted project folder and add a stable client number. Keep the original source material, private notes and authorized contact records there. Give a collaborator only the access required for their role.</li>
+<li>Upload the final scene to private access-controlled video storage. Verify permissions <strong>on both the page and the actual media</strong>. An unlisted public link, no-index tag, or a password on a page alone is not a security boundary.</li>
+<li>Share only with the client and additional specific people the client authorizes. Use a test account or unauthenticated browser to check that an unauthorized visitor cannot load the client page or direct video URL. Check that one client cannot see another client's films.</li>
+<li>Send the verified private review link and ask for feedback on narration, likeness, factual details, pacing and scene scope. Make a numbered revision, preserve the prior master, and replace the scene at the stable private viewing location after approval. Keep further scenes under the same client number.</li>
+<li>Publicly count one client project regardless of how many clips or scenes they commission. Increase the completed-scene count only when a scene is finished. Publish examples and identifying details only with separate, explicit permission. Future storage and access-plan costs should be reviewed before onboarding hundreds of clients.</li>
+</ol>
+<p><strong>Deliverable:</strong> verified restricted review link, recorded permission scope and project status. The completed first scene is a starting point, not the close of Client 001's entire movie.</p>
+</section>
+<section id="feedback">
+<h2>9. Client feedback and decision history</h2>
+<p>Keep an approval log for every project. Separate what the client actually says, what Greg asks the assistant to do, and what the production team does in response. The excerpts below are non-identifying and preserved from the pilot where available; story-specific details are summarized rather than publishing private family history.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Stage / source</th><th>Feedback or decision</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Script reviewer (client)</td><td>“I think it works. That's basically how I tell it.” A name's spelling was corrected.</td><td>First draft approved in principle; correct the spelling and keep the approved story.</td></tr>
+<tr><td>Client reference message</td><td>Supplied an approximate summer/year, ages, vehicle year/color, road-speed context and historical photographs. Another montage concerned a separate adventure.</td><td>Use the corrected period and prop detail visually; keep the separate memory for later.</td></tr>
+<tr><td>Greg — script direction</td><td>“Let's not change the script at this point.”</td><td>Do not silently add the newly supplied factual detail to narration.</td></tr>
+<tr><td>Greg — photograph identifications</td><td>Identified the two people to represent from the supplied photos.</td><td>Use confirmed source references for character sketches.</td></tr>
+<tr><td>Client — sketch review</td><td>Noted that passengers would really face forward, as opposed to the selected arrangement. The perspective better conveyed the setting and relationship; “So...it works for me.”</td><td>Client accepted the artistic seating interpretation; proceed with approved keyframe.</td></tr>
+<tr><td>Greg — Google Flow production</td><td>“Hold it. This seems like a new movie.” Keep this first film to the trip and one minute; do the other scenes later.</td><td>Changed the eight-clip plan to six actual clips. End at the return journey.</td></tr>
+<tr><td>Greg relaying client permission / sample review</td><td>The client said to go ahead; Greg confirmed the sample contained the client's voice and authorized reusable voice cloning after the disclosure.</td><td>Only then clone that voice. Record consent and allowed use in the private project.</td></tr>
+<tr><td>Greg — final movie review</td><td>Greg said he liked the completed movie and asked to save it as the first client project.</td><td>Finished scene saved. Client's final movie/voice feedback remains to be collected.</td></tr>
+<tr><td>Greg — business design</td><td>One of 500 clients, potentially multiple scenes; start with the end in mind and provide selective private viewing.</td><td>Public count only, review copy restricted to authorized recipients, permanent client portal planned.</td></tr>
+</tbody>
+</table></div>
+<h3 id="additional-client-feedback">Additional client correspondence</h3>
+<p class="muted">Greg plans to supply more interim client text messages and correspondence. Append them here as a dated, redacted feedback log when provided. Retain exact original messages privately. Obtain permission before publishing any identifying text; distinguish quotes from summaries, and never fill missing feedback with invented remarks.</p>
+</section>
+<section id="tools">
+<h2>10. Tool stack and what to save</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Tool or service</th><th>Role in the pilot</th><th>Record to retain privately</th></tr></thead>
+<tbody>
+<tr><td>Android phone recorder</td><td>Recorded interview; exact Android app not established.</td><td>Original audio and recording permission</td></tr>
+<tr><td><a href="https://chatgpt.com/">ChatGPT</a></td><td>Project coordinator, script writer, visual-prompt designer, file management, client-feedback analysis and editing orchestration.</td><td>Approved decisions, reference files and scripts; separate client cases</td></tr>
+<tr><td>Accurate Scribe</td><td>Discussed, but no verified usable transcript.</td><td>Only a real, verified output if later used</td></tr>
+<tr><td><a href="https://runwayml.com/">Runway</a></td><td>Actual long-audio transcription in pilot; estimated credits approved.</td><td>Transcript, speaker/time information, actual cost or receipt</td></tr>
+<tr><td>ChatGPT image generation</td><td>Character/setting sketch keyframe from supplied photos.</td><td>Approved sketch and continuity references</td></tr>
+<tr><td>Google Flow</td><td>Generated individual short videos from stepwise prompts; operated by Greg.</td><td>Prompt log, all approved raw numbered MP4s</td></tr>
+<tr><td><a href="https://www.heygen.com/">HeyGen Computer</a></td><td>Reviewed the authorized client sample; cloned voice; generated narration with word timings.</td><td>Consent, clean sample, voice reference, narration WAV, timestamps</td></tr>
+<tr><td><a href="https://ffmpeg.org/">FFmpeg / FFprobe</a></td><td>Precise export, clip retiming, extracted voice sample, audio mixing, captions and verification.</td><td>Master MP4, timing/caption file and edit notes</td></tr>
+<tr><td><a href="https://drive.google.com/">Google Drive</a> and ChatGPT saved files</td><td>Private source/master retention and interim restricted review file. Public staging was used historically for the public version and is now prohibited for private client material.</td><td>Current authorized private file locations and permission log</td></tr>
+<tr><td><a href="https://github.com/">GitHub</a> / GitHub Pages</td><td>Public Sketched Stories marketing page and aggregate progress; originally served public pilot, then current public video was removed.</td><td>Public pages/code only; NEVER client secrets, names, photos, raw interviews or private film files</td></tr>
+<tr><td><a href="https://www.cloudflare.com/">Cloudflare Access / R2</a></td><td>Proposed scalable private portal and film storage; setup started but deployment not complete.</td><td>Protected app configuration and verified client permissions; no secret tokens in public docs</td></tr>
+</tbody>
+</table></div>
+<h3>Suggested private project structure</h3>
+<pre>Sketched Stories / Private Client Movies /
+  001 /  (one folder per client; names only within authorized storage)
+    00-intake-and-permission/
+    01-original-interview/
+    02-transcript-and-story-inventory/
+    03-script-drafts-and-approvals/
+    04-photos-and-visual-references/
+    05-shot-prompts-and-raw-clips/
+    06-voice-and-timings/
+    07-edit-and-caption-masters/
+    08-review-and-revisions/
+    09-final-client-movies/
+    client-feedback-and-status</pre>
+<p>The exact Word and Markdown production files from the pilot were saved in ChatGPT's saved files, along with the visual cut, the two voice reference formats, and the final movie; the original call and six Flow clips were retained. The folder structure above is the proposed organization for new projects, not a claim every earlier source has already been moved into it.</p>
+<p>Use durable names for reviewed scenes, such as <code>001-scene-01-review-v1.mp4</code> and <code>001-scene-01-master.mp4</code>. Keep the approved private viewer URL stable as the review version changes. Use access-controlled backups; do not put actual email addresses, client descriptions, or links in public code.</p>
+</section>
+<section id="improvements">
+<h2>11. Improve the process before scaling to 500 clients</h2>
+<p>This is a living workflow, not a claim that the pilot was the cheapest or fastest possible method. The purpose of documenting the real steps is to make improvement measurable.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Friction we experienced</th><th>Recommended change</th></tr></thead>
+<tbody>
+<tr><td>Long interview, transcription connector uncertainty and considerable credit use.</td><td>Confirm the available transcription method, estimated cost and output format before uploading; consider shorter memory-focused interviews or individual story segments for efficiency; retain full original conversation.</td></tr>
+<tr><td>Progress seemed to stall after some long tasks.</td><td>Keep the user informed when a transcription, rendering or deployment is running. Use a stage checklist and communicate the next required action rather than leaving the client waiting.</td></tr>
+<tr><td>Eight planned clips became six because the story scope changed late.</td><td>Lock the exact scene's start and end and narration before building a shot list. Mark all other stories as future scenes. Obtain explicit approval of the visual and spoken scope before spending generation credits.</td></tr>
+<tr><td>Flow prompted one clip at a time and downloads were transferred manually.</td><td>Keep a complete scene-prompt packet, check which generation controls are truly available, and use sequential or batched generation as appropriate. Number accepted files immediately. Do not claim to have generated clips in an app the user actually operated.</td></tr>
+<tr><td>Voice cloning involved a tool connection, sample approval, playback problems and repeated confirmations.</td><td>Offer the client a clean direct narration recording at intake; if cloning is desired, collect consent and a clearly labeled clean reference before generating; confirm clone ownership, provider and reuse scope. Keep permission and sample review together.</td></tr>
+<tr><td>The natural voiceover was much shorter than the one-minute target; a visual cut had already been timed.</td><td>Record or generate the approved narration before finalizing visual timing where possible. Time shots and captions from actual speech; use breathing room, appropriate visual timing and natural pauses instead of adding words, warping the voice, or padding the story.</td></tr>
+<tr><td>The first film was initially published publicly before privacy policy changed.</td><td>Private delivery from day one. Confirm the actual direct-video permission, use approved public samples only, and never stage personal media in a publicly shared folder for convenience.</td></tr>
+<tr><td>Cloudflare sign-in prevented deployment of the planned client portal.</td><td>Use authorized, restricted interim review storage instead of making content public. Finish the dedicated portal independently of Mission Control; test owner/client/unauthenticated access and cross-client isolation before launch. Evaluate storage, seat and billing costs at scale.</td></tr>
+</tbody>
+</table></div>
+<h3>Track operational metrics</h3>
+<ul>
+<li>Total operator time, client turnaround, interview length, transcription cost, video generation credits, voice cost, edit time, file size, and revisions.</li>
+<li>Number of accepted clips versus regenerations, time awaiting client approval, and any access or playback failures.</li>
+<li>Separate the client count from completed scenes. One client with 20 scenes is still one of 500 client projects.</li>
+</ul>
+<p>Keep private client notes and costs in the appropriate restricted workspace; the public progress page can show anonymous totals and authorized showcase examples.</p>
+</section>
+<section id="prompt">
+<h2>12. Copyable master workflow prompt</h2>
+<p>Give the following prompt to ChatGPT or another production assistant at the start of every project. It can refer back to this page, obtain missing client information, and suggest efficiency improvements without treating the pilot's tool choices as mandatory.</p>
+<button id="copy-prompt" type="button">Copy workflow prompt</button><span id="copy-status" class="status" role="status" aria-live="polite"></span>
+<pre id="workflow-prompt">You are the production coordinator for Sketched Stories, a business
+making private, one-minute client memory films. Read and follow:
+https://zioncoalition.org/businesses/sketched-stories/clients/workflow/
+
+CLIENT / PROJECT NUMBER: [one number per client]
+CURRENT SCENE: [number and story]
+AUTHORIZED COLLABORATORS AND REVIEWERS: [private record, not public]
+AGREED SCOPE, COST AND DEADLINE: [confirm]
+PRIVACY DEFAULT: private; public examples require separate permission.
+
+1. Help me conduct and record the interview with consent. Retain the
+   original and transcribe using an available, authorized method;
+   identify speakers and timestamps where possible. Ask before
+   meaningful additional spending. Do not claim an unverified result.
+2. Inventory the stories and propose one-minute episodes. Draft an
+   exact spoken script and separate visuals. Flag uncertain names,
+   chronology, wording and invented staging choices. Get approval
+   and lock the spoken script; park other memories for later.
+3. Gather approved photos, identify subjects from client guidance,
+   and establish a consistent keyframe and visual continuity guide.
+   Obtain approval; do not retell history as invented dialogue.
+4. Choose the narration method. Prefer a real recording if suitable.
+   For a reusable AI clone, confirm the specific clean sample's
+   speaker, explicit consent for creation and use, the provider and
+   private scope. Generate only approved narration. Measure the
+   actual audio duration and preserve timestamps.
+5. Plan numbered visual clips around the approved words and measured
+   narration; generate using the agreed video tool and reference
+   images. Inspect every accepted clip. Do not exceed the story scope
+   or regenerate a satisfactory image/video without a reason.
+6. Assemble a 60-second, 16:9 browser-playable H.264/AAC MP4. Retain
+   exact spoken wording and names, synchronize captions, use natural
+   pacing, and leave the requested final two seconds silent.
+   Check actual frames, audio, duration and playback. Disclose any
+   review that cannot be completed.
+7. Deliver through a verified restricted viewing link; verify the
+   actual video file is not public and clients cannot access each
+   other's projects. Do not use public GitHub or public Drive staging
+   for private material. Preserve source masters, record feedback,
+   version revisions and replace the scene at its stable private URL.
+8. Record the tools used, actual actions, decisions, approvals,
+   limitations, elapsed time/costs where known, and problems. Suggest
+   simpler next steps or improvements based on evidence. Never
+   fabricate a completed stage, quote or consent. Count the client once
+   even if we make many scenes.
+
+At each stage, identify what we still need from Greg or the client.
+If I say pause, stop production. If I say next, advance only the agreed
+next step. Keep private data and proprietary voice models inside
+authorized storage and avoid pasting contact information or private
+source links into public documentation.</pre>
+</section>
+<footer>
+<p><strong>Living document.</strong> Initial pilot record: January 1, 2027. Additional client feedback, operating lessons and updated tools can be added as new information arrives. A public workflow link does not authorize public sharing of client assets.</p>
+<p><a href="/businesses/sketched-stories/clients/">Back to 500 Client Movies</a> · <a href="/businesses/sketched-stories/">Sketched Stories business</a></p>
+</footer>
+</main>
+<script>
+(function(){
+  const btn=document.getElementById('copy-prompt'),status=document.getElementById('copy-status'),prompt=document.getElementById('workflow-prompt');
+  btn.addEventListener('click',async function(){
+    try{
+      if(!navigator.clipboard) throw Error('unavailable');
+      await navigator.clipboard.writeText(prompt.textContent);
+      status.textContent='Copied.';
+    }catch(error){
+      const selection=window.getSelection(),range=document.createRange();
+      range.selectNodeContents(prompt);selection.removeAllRanges();selection.addRange(range);
+      status.textContent='Prompt selected. Copy it using your device.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
