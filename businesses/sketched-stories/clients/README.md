@@ -1,11 +1,11 @@
 # Sketched Stories — 500 Client Movies
 
-The public directory is at /businesses/sketched-stories/clients/. Count a client once regardless of how many scenes the client's project contains. Keep this directory distinct from Greg's 500 personal memories (/01-500-favorite-times-on-earth.html).
+Public business: /businesses/sketched-stories/
+Public progress page: /businesses/sketched-stories/clients/
+Greg's personal memories: /01-500-favorite-times-on-earth.html.
 
-## Client 001 — Kent
-Project page: /businesses/sketched-stories/clients/kent/
-Scene 01: The Boring Older Brother — root-level asset /sketched-stories-client-001-scene-01.mp4.
+Count each client once, regardless of the number of completed scenes. Public progress may show aggregate counts only. Client names, stories, contact details, project pages and videos are private by default. Publish a sample or client-identifying material only with explicit client permission.
 
-For a revision, replace the existing scene MP4 at the same public asset name using the documented MP4 publication workflow (root-level names are required), then increment its video URL cache version in the client page. Keep the project page URL unchanged. Add additional completed scenes to the same project using stable numbered asset names. Update the directory counts when projects or completed scenes change. Verify the published media and page before handing the link to a client.
+Store client films in private access-controlled storage, not this public GitHub repository. Use a dedicated client portal whose authorization checks apply to both pages and media requests. Update the public progress counts as projects and scenes are completed. Do not put email access lists, credentials, or private client information in this repository.
 
-At the scale of 500 clients, reassess storage and hosting before the GitHub Pages deployment size grows too large. Keep stable client pages so hosting can change without changing the project's public URL.
+When revising a client's movie, retain the stable private project URL and replace the appropriate scene. Independently verify that authorized clients can access their own films and unauthorized visitors cannot access private pages or direct video URLs.
